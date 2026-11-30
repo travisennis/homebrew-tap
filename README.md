@@ -7,18 +7,22 @@ Homebrew formulas and a direct install script for the
 
 ```sh
 brew tap travisennis/tap
-brew install cake
+brew install travisennis/tap/cake
 ```
+
+Use the full name: `cake` is also a Homebrew core formula (a C# build tool),
+so an unqualified `brew install cake` would install that one instead.
 
 Install the companion tools together or individually:
 
 ```sh
-brew install cake-repl cake-compact cake-suggest cake-proxy
-brew install cake-suggest
+brew install travisennis/tap/cake-repl travisennis/tap/cake-compact \
+  travisennis/tap/cake-suggest travisennis/tap/cake-proxy
+brew install travisennis/tap/cake-suggest
 ```
 
 The repository is `travisennis/homebrew-tap`; Homebrew shortens the tap name to
-`travisennis/tap`. Update with `brew upgrade` or `brew upgrade cake`.
+`travisennis/tap`. Update with `brew upgrade travisennis/tap/cake`.
 
 | Formula | Description | macOS | Linux |
 | --- | --- | --- | --- |
