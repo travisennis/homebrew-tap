@@ -87,7 +87,8 @@ brew audit --strict --online travisennis/tap/cake travisennis/tap/cake-repl \
   travisennis/tap/cake-compact travisennis/tap/cake-suggest travisennis/tap/cake-proxy
 ```
 
-CI runs the formula audit and shell check on every push.
+CI runs the formula audit and shell check on every push. The audit job also
+installs each formula with Homebrew and runs its `test do` block.
 
 ## License
 
