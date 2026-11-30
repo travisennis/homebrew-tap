@@ -72,11 +72,21 @@ checksum from a locally built binary.
 
 ```sh
 git config core.hooksPath .githooks   # Conventional Commit subjects
-brew audit --strict --online Formula/*.rb
 shellcheck install.sh
 ```
 
-CI runs the same formula audit and shell check on every push.
+Homebrew 7 rejects `brew audit <path>`. To audit local edits, copy them into a
+throwaway tap and audit by full name:
+
+```sh
+brew tap-new travisennis/tap
+mkdir -p "$(brew --repository travisennis/tap)/Formula"
+cp Formula/*.rb "$(brew --repository travisennis/tap)/Formula/"
+brew audit --strict --online travisennis/tap/cake travisennis/tap/cake-repl \
+  travisennis/tap/cake-compact travisennis/tap/cake-suggest travisennis/tap/cake-proxy
+```
+
+CI runs the formula audit and shell check on every push.
 
 ## License
 
