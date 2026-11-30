@@ -65,8 +65,10 @@ arm64. It requires `curl`, `tar`, and either `sha256sum` or `shasum`.
 
 The formulas pin a release and its published checksums. For a new release:
 
-1. Update the `version`, asset URLs, and `sha256` values in each `Formula/*.rb`.
-2. Run `brew audit --strict --online Formula/*.rb` and `shellcheck install.sh`.
+1. Update the asset URLs (including the tag) and `sha256` values in each
+   `Formula/*.rb`.
+2. Copy the formulas into a throwaway tap and audit them by full name (see
+   Checks below); run `shellcheck install.sh`.
 3. Commit with `chore: bump formulas to vX.Y.Z` and push.
 
 Checksums come from each project's release `checksums.txt`; do not compute a
