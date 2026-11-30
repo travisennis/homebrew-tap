@@ -1,0 +1,73 @@
+# cake homebrew tap
+
+Homebrew formulas and a direct install script for the
+[cake](https://github.com/travisennis/cake) CLI and its companion tools.
+
+## Homebrew
+
+```sh
+brew tap travisennis/tap
+brew install cake
+```
+
+Install the companion tools together or individually:
+
+```sh
+brew install cake-repl cake-compact cake-suggest cake-proxy
+brew install cake-suggest
+```
+
+The repository is `travisennis/homebrew-tap`; Homebrew shortens the tap name to
+`travisennis/tap`. Update with `brew upgrade` or `brew upgrade cake`.
+
+| Formula | Description | macOS | Linux |
+| --- | --- | --- | --- |
+| `cake` | Sandboxed AI coding assistant CLI | amd64, arm64 | amd64 |
+| `cake-repl` | Terminal REPL for cake | amd64, arm64 | amd64, arm64 |
+| `cake-compact` | Between-turn compaction wrapper | amd64, arm64 | amd64, arm64 |
+| `cake-suggest` | Prompt suggester for cake-repl | amd64, arm64 | amd64, arm64 |
+| `cake-proxy` | Recording proxy and API inspector | amd64, arm64 | amd64, arm64 |
+
+`cake` does not publish a Linux arm64 binary yet. Build it from source with
+`cargo build --release` or use the amd64 archive under emulation.
+
+## Direct install
+
+The shared install script selects the current OS and architecture, downloads
+the latest release, verifies it against the release's `checksums.txt`, and
+installs into `${BIN_DIR:-$HOME/.local/bin}`.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/travisennis/homebrew-tap/master/install.sh | sh
+```
+
+Pass the tool name to install a companion:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/travisennis/homebrew-tap/master/install.sh | sh -s -- cake-repl
+```
+
+Pin a release or choose another destination:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/travisennis/homebrew-tap/master/install.sh |
+  VERSION=v0.1.0 BIN_DIR="$HOME/bin" sh -s -- cake-suggest
+```
+
+The script supports macOS and Linux on amd64 and arm64, except `cake` on Linux
+arm64. It requires `curl`, `tar`, and either `sha256sum` or `shasum`.
+
+## Updating formulas
+
+The formulas pin a release and its published checksums. For a new release:
+
+1. Update the `version`, asset URLs, and `sha256` values in each `Formula/*.rb`.
+2. Run `brew audit --strict --online Formula/*.rb` and `shellcheck install.sh`.
+3. Commit with `chore: bump formulas to vX.Y.Z` and push.
+
+Checksums come from each project's release `checksums.txt`; do not compute a
+checksum from a locally built binary.
+
+## License
+
+MIT
