@@ -82,6 +82,7 @@ throwaway tap and audit by full name:
 brew tap-new travisennis/tap
 mkdir -p "$(brew --repository travisennis/tap)/Formula"
 cp Formula/*.rb "$(brew --repository travisennis/tap)/Formula/"
+brew trust travisennis/tap
 brew audit --strict --online travisennis/tap/cake travisennis/tap/cake-repl \
   travisennis/tap/cake-compact travisennis/tap/cake-suggest travisennis/tap/cake-proxy
 ```
