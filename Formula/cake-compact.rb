@@ -1,6 +1,7 @@
 class CakeCompact < Formula
   desc "Between-turn compaction wrapper for cake sessions"
   homepage "https://github.com/travisennis/cake-compact"
+  license "MIT"
 
   on_macos do
     on_arm do
@@ -25,8 +26,6 @@ class CakeCompact < Formula
       sha256 "a53f3f3120572a59095ab96e8c23875a95a65fbe130b7b26d12c4408dec59a52"
     end
   end
-
-  license "MIT"
 
   livecheck do
     url :stable

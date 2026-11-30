@@ -1,6 +1,7 @@
 class CakeProxy < Formula
   desc "Recording proxy and inspector for model API traffic"
   homepage "https://github.com/travisennis/cake-proxy"
+  license "MIT"
 
   on_macos do
     on_arm do
@@ -25,8 +26,6 @@ class CakeProxy < Formula
       sha256 "2fc43ac96df67a364ce154baaa8a8ab4adbfc8f613f2cefda6c73f7eca26f37e"
     end
   end
-
-  license "MIT"
 
   livecheck do
     url :stable

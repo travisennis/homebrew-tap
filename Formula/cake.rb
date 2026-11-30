@@ -1,6 +1,7 @@
 class Cake < Formula
   desc "Sandboxed AI coding assistant CLI"
   homepage "https://github.com/travisennis/cake"
+  license "MIT"
 
   on_macos do
     on_arm do
@@ -16,11 +17,11 @@ class Cake < Formula
 
   on_linux do
     depends_on arch: :x86_64
-    url "https://github.com/travisennis/cake/releases/download/v0.1.0/cake_0.1.0_linux_amd64.tar.gz"
-    sha256 "0d886f11eef4d6c90c83491cfc082e18c258ab5e3538cb337072db8af4f3d749"
+    on_intel do
+      url "https://github.com/travisennis/cake/releases/download/v0.1.0/cake_0.1.0_linux_amd64.tar.gz"
+      sha256 "0d886f11eef4d6c90c83491cfc082e18c258ab5e3538cb337072db8af4f3d749"
+    end
   end
-
-  license "MIT"
 
   livecheck do
     url :stable

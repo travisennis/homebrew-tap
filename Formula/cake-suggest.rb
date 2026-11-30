@@ -1,6 +1,7 @@
 class CakeSuggest < Formula
   desc "Prompt suggester for cake-repl"
   homepage "https://github.com/travisennis/cake-suggest"
+  license "MIT"
 
   on_macos do
     on_arm do
@@ -25,8 +26,6 @@ class CakeSuggest < Formula
       sha256 "6cc39607d621be327699b40952fa598916dc49c603384354b8171a8b5b5e4f3a"
     end
   end
-
-  license "MIT"
 
   livecheck do
     url :stable

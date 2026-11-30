@@ -1,6 +1,7 @@
 class CakeRepl < Formula
   desc "Terminal REPL for the cake AI coding assistant"
   homepage "https://github.com/travisennis/cake-repl"
+  license "MIT"
 
   on_macos do
     on_arm do
@@ -25,8 +26,6 @@ class CakeRepl < Formula
       sha256 "2c0b50c76b702455ef3e99a2aecc1660ef01b215c3821a47304c933c6b7db456"
     end
   end
-
-  license "MIT"
 
   livecheck do
     url :stable
