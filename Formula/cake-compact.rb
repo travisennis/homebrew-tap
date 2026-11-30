@@ -3,6 +3,11 @@ class CakeCompact < Formula
   homepage "https://github.com/travisennis/cake-compact"
   license "MIT"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/travisennis/cake-compact/releases/download/v0.1.0/cake-compact_0.1.0_darwin_arm64.tar.gz"
@@ -25,11 +30,6 @@ class CakeCompact < Formula
       url "https://github.com/travisennis/cake-compact/releases/download/v0.1.0/cake-compact_0.1.0_linux_amd64.tar.gz"
       sha256 "a53f3f3120572a59095ab96e8c23875a95a65fbe130b7b26d12c4408dec59a52"
     end
-  end
-
-  livecheck do
-    url :stable
-    strategy :github_latest
   end
 
   def install

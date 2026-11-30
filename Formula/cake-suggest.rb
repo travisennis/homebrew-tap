@@ -3,6 +3,11 @@ class CakeSuggest < Formula
   homepage "https://github.com/travisennis/cake-suggest"
   license "MIT"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/travisennis/cake-suggest/releases/download/v0.1.0/cake-suggest_0.1.0_darwin_arm64.tar.gz"
@@ -25,11 +30,6 @@ class CakeSuggest < Formula
       url "https://github.com/travisennis/cake-suggest/releases/download/v0.1.0/cake-suggest_0.1.0_linux_amd64.tar.gz"
       sha256 "6cc39607d621be327699b40952fa598916dc49c603384354b8171a8b5b5e4f3a"
     end
-  end
-
-  livecheck do
-    url :stable
-    strategy :github_latest
   end
 
   def install

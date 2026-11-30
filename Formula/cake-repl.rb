@@ -3,6 +3,11 @@ class CakeRepl < Formula
   homepage "https://github.com/travisennis/cake-repl"
   license "MIT"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/travisennis/cake-repl/releases/download/v0.1.0/cake-repl_0.1.0_darwin_arm64.tar.gz"
@@ -25,11 +30,6 @@ class CakeRepl < Formula
       url "https://github.com/travisennis/cake-repl/releases/download/v0.1.0/cake-repl_0.1.0_linux_amd64.tar.gz"
       sha256 "2c0b50c76b702455ef3e99a2aecc1660ef01b215c3821a47304c933c6b7db456"
     end
-  end
-
-  livecheck do
-    url :stable
-    strategy :github_latest
   end
 
   def install

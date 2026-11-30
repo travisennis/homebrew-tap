@@ -3,6 +3,11 @@ class CakeProxy < Formula
   homepage "https://github.com/travisennis/cake-proxy"
   license "MIT"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/travisennis/cake-proxy/releases/download/v0.1.0/cake-proxy_0.1.0_darwin_arm64.tar.gz"
@@ -25,11 +30,6 @@ class CakeProxy < Formula
       url "https://github.com/travisennis/cake-proxy/releases/download/v0.1.0/cake-proxy_0.1.0_linux_amd64.tar.gz"
       sha256 "2fc43ac96df67a364ce154baaa8a8ab4adbfc8f613f2cefda6c73f7eca26f37e"
     end
-  end
-
-  livecheck do
-    url :stable
-    strategy :github_latest
   end
 
   def install

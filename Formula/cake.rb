@@ -3,6 +3,11 @@ class Cake < Formula
   homepage "https://github.com/travisennis/cake"
   license "MIT"
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/travisennis/cake/releases/download/v0.1.0/cake_0.1.0_darwin_arm64.tar.gz"
@@ -21,11 +26,6 @@ class Cake < Formula
       url "https://github.com/travisennis/cake/releases/download/v0.1.0/cake_0.1.0_linux_amd64.tar.gz"
       sha256 "0d886f11eef4d6c90c83491cfc082e18c258ab5e3538cb337072db8af4f3d749"
     end
-  end
-
-  livecheck do
-    url :stable
-    strategy :github_latest
   end
 
   def install
