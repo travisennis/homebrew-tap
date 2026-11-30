@@ -68,6 +68,16 @@ The formulas pin a release and its published checksums. For a new release:
 Checksums come from each project's release `checksums.txt`; do not compute a
 checksum from a locally built binary.
 
+## Checks
+
+```sh
+git config core.hooksPath .githooks   # Conventional Commit subjects
+brew audit --strict --online Formula/*.rb
+shellcheck install.sh
+```
+
+CI runs the same formula audit and shell check on every push.
+
 ## License
 
 MIT
