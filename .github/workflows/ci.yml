@@ -35,6 +35,22 @@ jobs:
             brew test "travisennis/tap/$formula"
           done
 
+  linux-install:
+    runs-on: ubuntu-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      # This action checks out this tap and trusts it, so no checkout step is
+      # needed. It installs Homebrew when the runner does not have it.
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
+      - name: Install and test formulas
+        run: |
+          for formula in cake cake-repl cake-compact cake-suggest cake-proxy; do
+            brew install "travisennis/tap/$formula"
+            brew test "travisennis/tap/$formula"
+          done
+
   shellcheck:
     runs-on: ubuntu-latest
     steps:
