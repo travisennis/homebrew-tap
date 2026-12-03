@@ -102,7 +102,13 @@ brew audit --strict --online travisennis/tap/cake travisennis/tap/cake-repl \
 CI runs the formula audit and shell check on every push. The audit job also
 installs each formula with Homebrew and runs its `test do` block. A separate
 Ubuntu job installs Homebrew, installs all six formulas, and runs the same
-tests on Linux.
+tests on Linux. That job uses `Homebrew/actions/setup-homebrew`, which checks
+out and trusts this tap itself; do not add `actions/checkout` or `brew tap-new`
+there.
+
+Run local audits outside Cake, or grant write access to the Homebrew prefix and
+`~/Library/Caches/Homebrew`; Cake's default sandbox denies those writes. CI is
+the audit authority.
 
 ## License
 
