@@ -10,25 +10,25 @@ class CakeBot < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/travisennis/cake-bot/releases/download/v0.1.1/cake-bot_0.1.1_darwin_arm64.tar.gz"
-      sha256 "45f3ee37dd02ed3d6a2760c38e4d30c6a640a065995360247ea153d34053507b"
+      url "https://github.com/travisennis/cake-bot/releases/download/v0.1.2/cake-bot_0.1.2_darwin_arm64.tar.gz"
+      sha256 "41dc1200141a30fdc828e0f93a69cd017188422a2c68e3d2af0dbf18060c268f"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-bot/releases/download/v0.1.1/cake-bot_0.1.1_darwin_amd64.tar.gz"
-      sha256 "d03356e87cb4e4e2bd355791b4c1d5ef1aa8cf2e72706892c84d6b8f85a7c130"
+      url "https://github.com/travisennis/cake-bot/releases/download/v0.1.2/cake-bot_0.1.2_darwin_amd64.tar.gz"
+      sha256 "79ee782ff1761ddc1b7bd0a7cc1de3f6a983d212e0e340e91b2a049ce8c7a69c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/travisennis/cake-bot/releases/download/v0.1.1/cake-bot_0.1.1_linux_arm64.tar.gz"
-      sha256 "7267dd168c77cdcdd58ffba70cfc52d232ee55c1f393633fc4c8ce2f055fdc3f"
+      url "https://github.com/travisennis/cake-bot/releases/download/v0.1.2/cake-bot_0.1.2_linux_arm64.tar.gz"
+      sha256 "373188f52abbcced14c493e51f0a8562cb347a2e6b78379cde018980fc517581"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-bot/releases/download/v0.1.1/cake-bot_0.1.1_linux_amd64.tar.gz"
-      sha256 "0b58563259e4e293339e148f6238910ac61f796df17138d85f30c9f16c82563b"
+      url "https://github.com/travisennis/cake-bot/releases/download/v0.1.2/cake-bot_0.1.2_linux_amd64.tar.gz"
+      sha256 "265d9a8e676930f3613e9672541143d4115f5e88738a8cf00702686e5eb8a95a"
     end
   end
 
@@ -45,6 +45,6 @@ class CakeBot < Formula
   end
 
   test do
-    assert_match "version: 0.1.1", shell_output("#{bin}/cake-bot -version")
+    assert_match "version: 0.1.2", shell_output("#{bin}/cake-bot -version")
   end
 end
