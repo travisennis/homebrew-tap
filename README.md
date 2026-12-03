@@ -17,7 +17,8 @@ Install the companion tools together or individually:
 
 ```sh
 brew install travisennis/tap/cake-repl travisennis/tap/cake-compact \
-  travisennis/tap/cake-suggest travisennis/tap/cake-proxy
+  travisennis/tap/cake-suggest travisennis/tap/cake-proxy \
+  travisennis/tap/cake-bot
 brew install travisennis/tap/cake-suggest
 ```
 
@@ -31,6 +32,7 @@ The repository is `travisennis/homebrew-tap`; Homebrew shortens the tap name to
 | `cake-compact` | Between-turn compaction wrapper | amd64, arm64 | amd64, arm64 |
 | `cake-suggest` | Prompt suggester for cake-repl | amd64, arm64 | amd64, arm64 |
 | `cake-proxy` | Recording proxy and API inspector | amd64, arm64 | amd64, arm64 |
+| `cake-bot` | Telegram front end for cake | amd64, arm64 | amd64, arm64 |
 
 `cake` does not publish a Linux arm64 binary yet. Build it from source with
 `cargo build --release` or use the amd64 archive under emulation.
@@ -50,6 +52,9 @@ Pass the tool name to install a companion:
 ```sh
 curl -fsSL https://raw.githubusercontent.com/travisennis/homebrew-tap/master/install.sh | sh -s -- cake-repl
 ```
+
+`cake-bot` is also available; its installer prints the `cake-bot setup` next
+step.
 
 Pin a release or choose another destination:
 
@@ -90,7 +95,8 @@ mkdir -p "$(brew --repository travisennis/tap)/Formula"
 cp Formula/*.rb "$(brew --repository travisennis/tap)/Formula/"
 brew trust travisennis/tap
 brew audit --strict --online travisennis/tap/cake travisennis/tap/cake-repl \
-  travisennis/tap/cake-compact travisennis/tap/cake-suggest travisennis/tap/cake-proxy
+  travisennis/tap/cake-compact travisennis/tap/cake-suggest \
+  travisennis/tap/cake-proxy travisennis/tap/cake-bot
 ```
 
 CI runs the formula audit and shell check on every push. The audit job also

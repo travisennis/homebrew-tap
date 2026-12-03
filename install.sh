@@ -14,6 +14,7 @@ Tools:
   cake-compact  Between-turn compaction wrapper for cake
   cake-suggest  Prompt suggester for cake-repl
   cake-proxy    Recording proxy and inspector for model API traffic
+  cake-bot      Telegram front end for cake
 
 Environment:
   VERSION   Release tag to install (default: latest)
@@ -32,7 +33,7 @@ case "$tool" in
         usage
         exit 0
         ;;
-    cake|cake-repl|cake-compact|cake-suggest|cake-proxy)
+    cake|cake-repl|cake-compact|cake-suggest|cake-proxy|cake-bot)
         ;;
     *)
         echo "install.sh: unknown tool: $tool" >&2
@@ -142,6 +143,11 @@ cp "$binary" "$bin_dir/$tool"
 chmod 755 "$bin_dir/$tool"
 
 echo "Installed $tool $plain_version to $bin_dir/$tool"
+case "$tool" in
+    cake-bot)
+        echo "Run '$tool setup' to create the configuration and install the service."
+        ;;
+esac
 case ":$PATH:" in
     *":$bin_dir:"*) ;;
     *) echo "Add $bin_dir to your PATH to run $tool." ;;
