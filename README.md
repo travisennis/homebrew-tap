@@ -77,7 +77,8 @@ The formulas pin a release and its published checksums. For a new release:
 3. Commit with `chore: bump formulas to vX.Y.Z` and push.
 
 Checksums come from each project's release `checksums.txt`; do not compute a
-checksum from a locally built binary.
+checksum from a locally built binary. A fix merged after a tag is not in the
+pinned archives; cut a new tag, then bump the formula URLs and checksums.
 
 ## Checks
 
