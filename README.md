@@ -3,6 +3,12 @@
 Homebrew formulas and a direct install script for the
 [cake](https://github.com/travisennis/cake) CLI and its companion tools.
 
+The tap carries six formulas: `cake`, `cake-repl`, `cake-compact`, `cake-suggest`,
+`cake-proxy`, and `cake-bot`. `cake-bot` is published and installs from the tap.
+`cake-monitor` is parked (do not install) and is not in the tap.
+`cake-subagents` and `cake-safety-judge` install from their source checkouts
+with `just install` (or a toolbox link), not from release archives.
+
 ## Homebrew
 
 ```sh
@@ -19,7 +25,6 @@ Install the companion tools together or individually:
 brew install travisennis/tap/cake-repl travisennis/tap/cake-compact \
   travisennis/tap/cake-suggest travisennis/tap/cake-proxy \
   travisennis/tap/cake-bot
-brew install travisennis/tap/cake-suggest
 ```
 
 The repository is `travisennis/homebrew-tap`; Homebrew shortens the tap name to
@@ -39,7 +44,7 @@ The repository is `travisennis/homebrew-tap`; Homebrew shortens the tap name to
 
 ## Direct install
 
-The shared install script selects the current OS and architecture, downloads
+The shared [`install.sh`](install.sh) selects the OS and architecture, downloads
 the latest release, verifies it against the release's `checksums.txt`, and
 installs into `${BIN_DIR:-$HOME/.local/bin}`.
 
@@ -47,38 +52,27 @@ installs into `${BIN_DIR:-$HOME/.local/bin}`.
 curl -fsSL https://raw.githubusercontent.com/travisennis/homebrew-tap/master/install.sh | sh
 ```
 
-Pass the tool name to install a companion:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/travisennis/homebrew-tap/master/install.sh | sh -s -- cake-repl
-```
-
-`cake-bot` is also available; its installer prints the `cake-bot setup` next
-step.
-
-Pin a release or choose another destination:
+Pass a tool name to install a companion:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/travisennis/homebrew-tap/master/install.sh |
-  VERSION=v0.1.0 BIN_DIR="$HOME/bin" sh -s -- cake-suggest
+  sh -s -- cake-repl
 ```
 
-The script supports macOS and Linux on amd64 and arm64, except `cake` on Linux
-arm64. It requires `curl`, `tar`, and either `sha256sum` or `shasum`.
+`cake-bot` prints its `cake-bot setup` next step. For a pinned release, a custom
+`BIN_DIR`, the manual download/checksum/extract procedure, and how to verify
+`install.sh`, see [`docs/verify.md`](docs/verify.md).
 
 ## Updating formulas
 
-The formulas pin a release and its published checksums. For a new release:
+The formulas pin a release and its published checksums. For a new release,
+update the asset URLs and `sha256` values in each `Formula/*.rb`, audit the
+formulas by full name, run `shellcheck install.sh`, then commit with
+`chore: bump formulas to vX.Y.Z`.
 
-1. Update the asset URLs (including the tag) and `sha256` values in each
-   `Formula/*.rb`.
-2. Copy the formulas into a throwaway tap and audit them by full name (see
-   Checks below); run `shellcheck install.sh`.
-3. Commit with `chore: bump formulas to vX.Y.Z` and push.
-
-Checksums come from each project's release `checksums.txt`; do not compute a
-checksum from a locally built binary. A fix merged after a tag is not in the
-pinned archives; cut a new tag, then bump the formula URLs and checksums.
+Checksums come from each project's release `checksums.txt`; do not compute one
+from a locally built binary. A fix merged after a tag is not in the pinned
+archives: cut a new tag, then bump the formula URLs and checksums.
 
 ## Checks
 
@@ -100,12 +94,11 @@ brew audit --strict --online travisennis/tap/cake travisennis/tap/cake-repl \
   travisennis/tap/cake-proxy travisennis/tap/cake-bot
 ```
 
-CI runs the formula audit and shell check on every push. The audit job also
-installs each formula with Homebrew and runs its `test do` block. A separate
-Ubuntu job installs Homebrew, installs all six formulas, and runs the same
-tests on Linux. That job uses `Homebrew/actions/setup-homebrew`, which checks
-out and trusts this tap itself; do not add `actions/checkout` or `brew tap-new`
-there.
+CI runs the formula audit and shell check on every push. The audit job installs
+each formula with Homebrew and runs its `test do` block; a separate Ubuntu job
+installs all six formulas and runs the same tests on Linux. That job uses
+`Homebrew/actions/setup-homebrew`, which checks out and trusts this tap itself;
+do not add `actions/checkout` or `brew tap-new` there.
 
 Run local audits outside Cake, or grant write access to the Homebrew prefix and
 `~/Library/Caches/Homebrew`; Cake's default sandbox denies those writes. CI is
