@@ -26,7 +26,7 @@ Set the tool and release tag, then run these commands in an empty directory:
 
 ```sh
 tool=cake
-version=v0.1.3
+version=v0.2.0
 bin_dir=${BIN_DIR:-$HOME/.local/bin}
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
 case "$(uname -m)" in
@@ -82,7 +82,7 @@ Exercise a download without touching your installed tools:
 
 ```sh
 tmp=$(mktemp -d)
-VERSION=v0.1.3 BIN_DIR="$tmp" sh install.sh cake
+VERSION=v0.2.0 BIN_DIR="$tmp" sh install.sh cake
 "$tmp/cake" --version
 rm -rf "$tmp"
 ```
