@@ -27,12 +27,30 @@ brew install travisennis/tap/cake-repl travisennis/tap/cake-compact \
   travisennis/tap/cake-bot travisennis/tap/cake-chrome-host
 ```
 
-`cake-chrome-host` also installs the unpacked Chrome extension under its
-Homebrew prefix. Load it at `chrome://extensions`, then register the native host
-with the extension ID shown on the card:
+`cake-chrome-host` installs the host and the extension source under its
+Homebrew prefix. Register the native-messaging manifest for Chrome once after
+installing or upgrading:
+
+```sh
+cake-chrome-host install --browser chrome
+```
+
+The command defaults to the key-derived Chrome Web Store extension ID
+`gaddbngefogempjehahjimdphmedijnb`. Restart Chrome after registering the host.
+For an unpacked development build, load
+`$(brew --prefix cake-chrome-host)/share/cake-chrome-host/extension` at
+`chrome://extensions`; the manifest key gives it the same ID.
+
+For a differently keyed build, override the ID:
 
 ```sh
 cake-chrome-host install --extension-id <id> --browser chrome
+```
+
+For project mode, install the approval hook:
+
+```sh
+cake-chrome-host approval install
 ```
 
 Use Homebrew for `cake-chrome-host`; the shared `install.sh` installs only the

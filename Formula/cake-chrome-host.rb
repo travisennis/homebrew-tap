@@ -10,25 +10,25 @@ class CakeChromeHost < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.0/cake-chrome-host_0.1.0_darwin_arm64.tar.gz"
-      sha256 "7159f4e9b9ef08fa3712751cacc5ef44d9e60c560c7bd19e9907e6e7b941c06f"
+      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.1/cake-chrome-host_0.1.1_darwin_arm64.tar.gz"
+      sha256 "5c0c0d22dd32341c768d87df102b81f3ae186f4b4a4ca66b515958a9c2a7f387"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.0/cake-chrome-host_0.1.0_darwin_amd64.tar.gz"
-      sha256 "064bec24fe2b367051b3100424dc8ad2cebb8b3435b8ce32dd4a589ab0b5814c"
+      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.1/cake-chrome-host_0.1.1_darwin_amd64.tar.gz"
+      sha256 "ccf1c0bf520cd725d3cdf84c25d69871fa46f99ec4e2bfa2dfa1dfd0ca351fdb"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.0/cake-chrome-host_0.1.0_linux_arm64.tar.gz"
-      sha256 "e1d700488b4f1e3c71f74828cfe006efb354ddd990929f2a96eceacc810fa4e6"
+      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.1/cake-chrome-host_0.1.1_linux_arm64.tar.gz"
+      sha256 "ce974cfea7e104bf0c1c0465a87e8a7cc63004704d3ae4090f71e382cda315b9"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.0/cake-chrome-host_0.1.0_linux_amd64.tar.gz"
-      sha256 "a0e1c48a8c1d947560a06e814df250fb873bf1e8e09fd33da59dbcbd98e61da2"
+      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.1/cake-chrome-host_0.1.1_linux_amd64.tar.gz"
+      sha256 "7834ad3a64ea419640c6fa377a75430217e8356b4e5ee65305f3e4896c65ef2c"
     end
   end
 
@@ -39,20 +39,22 @@ class CakeChromeHost < Formula
 
   def caveats
     <<~EOS
-      The Chrome extension is installed at:
+      The Chrome extension source is installed at:
         #{opt_pkgshare}/extension
 
-      Load it unpacked at chrome://extensions, then register the native host
-      with the extension ID shown on the card:
-        cake-chrome-host install --extension-id <id> --browser chrome
+      Load it unpacked at chrome://extensions, or install the Chrome Web Store
+      package. Both use the same key-derived ID. Then register the native host
+      for Chrome:
+        cake-chrome-host install --browser chrome
 
-      Restart Chrome after registering the host. For project mode, run:
+      The command uses the Chrome Web Store extension ID by default. Restart
+      Chrome after registering. For project mode, run:
         cake-chrome-host approval install
     EOS
   end
 
   test do
-    assert_match "cake-chrome-host 0.1.0", shell_output("#{bin}/cake-chrome-host version")
+    assert_match "cake-chrome-host 0.1.1", shell_output("#{bin}/cake-chrome-host version")
     assert_path_exists pkgshare/"extension/manifest.json"
   end
 end
