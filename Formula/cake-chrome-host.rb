@@ -53,6 +53,6 @@ class CakeChromeHost < Formula
 
   test do
     assert_match "cake-chrome-host 0.1.0", shell_output("#{bin}/cake-chrome-host version")
-    assert_predicate pkgshare/"extension/manifest.json", :exist?
+    assert_path_exists pkgshare/"extension/manifest.json"
   end
 end
