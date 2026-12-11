@@ -28,10 +28,11 @@ jobs:
             travisennis/tap/cake-compact \
             travisennis/tap/cake-suggest \
             travisennis/tap/cake-proxy \
-            travisennis/tap/cake-bot
+            travisennis/tap/cake-bot \
+            travisennis/tap/cake-chrome-host
       - name: Install and test formulas
         run: |
-          for formula in cake cake-repl cake-compact cake-suggest cake-proxy cake-bot; do
+          for formula in cake cake-repl cake-compact cake-suggest cake-proxy cake-bot cake-chrome-host; do
             brew install "travisennis/tap/$formula"
             brew test "travisennis/tap/$formula"
           done
@@ -47,7 +48,7 @@ jobs:
         uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
       - name: Install and test formulas
         run: |
-          for formula in cake cake-repl cake-compact cake-suggest cake-proxy cake-bot; do
+          for formula in cake cake-repl cake-compact cake-suggest cake-proxy cake-bot cake-chrome-host; do
             brew install "travisennis/tap/$formula"
             brew test "travisennis/tap/$formula"
           done

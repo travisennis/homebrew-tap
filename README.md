@@ -3,11 +3,11 @@
 Homebrew formulas and a direct install script for the
 [cake](https://github.com/travisennis/cake) CLI and its companion tools.
 
-The tap carries six formulas: `cake`, `cake-repl`, `cake-compact`, `cake-suggest`,
-`cake-proxy`, and `cake-bot`. `cake-bot` is published and installs from the tap.
-`cake-monitor` is parked (do not install) and is not in the tap.
-`cake-subagents` and `cake-safety-judge` install from their source checkouts
-with `just install` (or a toolbox link), not from release archives.
+The tap carries seven formulas: `cake`, `cake-repl`, `cake-compact`, `cake-suggest`,
+`cake-proxy`, `cake-bot`, and `cake-chrome-host`. `cake-bot` is published and
+installs from the tap. `cake-monitor` is parked (do not install) and is not in
+the tap. `cake-subagents` and `cake-safety-judge` install from their source
+checkouts with `just install` (or a toolbox link), not from release archives.
 
 ## Homebrew
 
@@ -24,8 +24,19 @@ Install the companion tools together or individually:
 ```sh
 brew install travisennis/tap/cake-repl travisennis/tap/cake-compact \
   travisennis/tap/cake-suggest travisennis/tap/cake-proxy \
-  travisennis/tap/cake-bot
+  travisennis/tap/cake-bot travisennis/tap/cake-chrome-host
 ```
+
+`cake-chrome-host` also installs the unpacked Chrome extension under its
+Homebrew prefix. Load it at `chrome://extensions`, then register the native host
+with the extension ID shown on the card:
+
+```sh
+cake-chrome-host install --extension-id <id> --browser chrome
+```
+
+Use Homebrew for `cake-chrome-host`; the shared `install.sh` installs only the
+six command-line tools.
 
 The repository is `travisennis/homebrew-tap`; Homebrew shortens the tap name to
 `travisennis/tap`. Update with `brew upgrade travisennis/tap/cake`.
@@ -38,6 +49,7 @@ The repository is `travisennis/homebrew-tap`; Homebrew shortens the tap name to
 | `cake-suggest` | Prompt suggester for cake-repl | amd64, arm64 | amd64, arm64 |
 | `cake-proxy` | Recording proxy and API inspector | amd64, arm64 | amd64, arm64 |
 | `cake-bot` | Telegram front end for cake | amd64, arm64 | amd64, arm64 |
+| `cake-chrome-host` | Chrome side-panel native host for cake | amd64, arm64 | amd64, arm64 |
 
 `cake` does not publish a Linux arm64 binary yet. Build it from source with
 `cargo build --release` or use the amd64 archive under emulation.
@@ -91,12 +103,13 @@ cp Formula/*.rb "$(brew --repository travisennis/tap)/Formula/"
 brew trust travisennis/tap
 brew audit --strict --online travisennis/tap/cake travisennis/tap/cake-repl \
   travisennis/tap/cake-compact travisennis/tap/cake-suggest \
-  travisennis/tap/cake-proxy travisennis/tap/cake-bot
+  travisennis/tap/cake-proxy travisennis/tap/cake-bot \
+  travisennis/tap/cake-chrome-host
 ```
 
 CI runs the formula audit and shell check on every push. The audit job installs
 each formula with Homebrew and runs its `test do` block; a separate Ubuntu job
-installs all six formulas and runs the same tests on Linux. That job uses
+installs all seven formulas and runs the same tests on Linux. That job uses
 `Homebrew/actions/setup-homebrew`, which checks out and trusts this tap itself;
 do not add `actions/checkout` or `brew tap-new` there.
 
