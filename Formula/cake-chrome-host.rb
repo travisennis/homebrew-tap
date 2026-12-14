@@ -39,16 +39,21 @@ class CakeChromeHost < Formula
 
   def caveats
     <<~EOS
-      The Chrome extension source is installed at:
-        #{opt_pkgshare}/extension
+      Install the extension from the Chrome Web Store:
+        https://chromewebstore.google.com/detail/gaddbngefogempjehahjimdphmedijnb
 
-      Load it unpacked at chrome://extensions, or install the Chrome Web Store
-      package. Both use the same key-derived ID. Then register the native host
-      for Chrome:
+      Then register the native host for Chrome and restart Chrome:
         cake-chrome-host install --browser chrome
 
-      The command uses the Chrome Web Store extension ID by default. Restart
-      Chrome after registering. For project mode, run:
+      The command defaults to the key-pinned store extension ID. The 0.2.0
+      host pinned the Cellar path; after upgrading from it, run
+      `cake-chrome-host install` once to record the stable Homebrew path and
+      repair the approval hook. Later upgrades keep that path, and the next
+      Chrome connection replaces a daemon from the old build.
+
+      The installed extension source at #{opt_pkgshare}/extension is for
+      development only; do not load it unpacked for normal use. For project
+      mode, run:
         cake-chrome-host approval install
     EOS
   end
