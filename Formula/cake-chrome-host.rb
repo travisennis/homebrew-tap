@@ -10,25 +10,25 @@ class CakeChromeHost < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.1/cake-chrome-host_0.1.1_darwin_arm64.tar.gz"
-      sha256 "5c0c0d22dd32341c768d87df102b81f3ae186f4b4a4ca66b515958a9c2a7f387"
+      url "https://github.com/travisennis/cake-chrome/releases/download/v0.2.0/cake-chrome-host_0.2.0_darwin_arm64.tar.gz"
+      sha256 "73cf8d7db4063438639e8c59cdd7475470119c4eaf8f16855d67a78f7fd3c2cb"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.1/cake-chrome-host_0.1.1_darwin_amd64.tar.gz"
-      sha256 "ccf1c0bf520cd725d3cdf84c25d69871fa46f99ec4e2bfa2dfa1dfd0ca351fdb"
+      url "https://github.com/travisennis/cake-chrome/releases/download/v0.2.0/cake-chrome-host_0.2.0_darwin_amd64.tar.gz"
+      sha256 "912ac7e8e867ff3981b8ece4724b3e24526844c4c56f118b4fd2a12382cd0610"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.1/cake-chrome-host_0.1.1_linux_arm64.tar.gz"
-      sha256 "ce974cfea7e104bf0c1c0465a87e8a7cc63004704d3ae4090f71e382cda315b9"
+      url "https://github.com/travisennis/cake-chrome/releases/download/v0.2.0/cake-chrome-host_0.2.0_linux_arm64.tar.gz"
+      sha256 "b88fc50c7a8407a17e2d1244d9dd2457c05773e44ac4efbecb16d38322982fc8"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-chrome/releases/download/v0.1.1/cake-chrome-host_0.1.1_linux_amd64.tar.gz"
-      sha256 "7834ad3a64ea419640c6fa377a75430217e8356b4e5ee65305f3e4896c65ef2c"
+      url "https://github.com/travisennis/cake-chrome/releases/download/v0.2.0/cake-chrome-host_0.2.0_linux_amd64.tar.gz"
+      sha256 "b26e1d6c0c7ef131b1a72a0e7b1196d6e0c991dc932bcbec1f16810a4205f955"
     end
   end
 
@@ -54,7 +54,7 @@ class CakeChromeHost < Formula
   end
 
   test do
-    assert_match "cake-chrome-host 0.1.1", shell_output("#{bin}/cake-chrome-host version")
+    assert_match "cake-chrome-host 0.2.0", shell_output("#{bin}/cake-chrome-host version")
     assert_path_exists pkgshare/"extension/manifest.json"
   end
 end
