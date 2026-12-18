@@ -11,7 +11,6 @@ Install a released cake tool into ${BIN_DIR:-$HOME/.local/bin}.
 Tools:
   cake          Sandboxed AI coding assistant CLI (default)
   cake-repl     Terminal REPL for cake
-  cake-compact  Between-turn compaction wrapper for cake
   cake-suggest  Prompt suggester for cake-repl
   cake-proxy    Recording proxy and inspector for model API traffic
   cake-bot      Telegram front end for cake
@@ -33,7 +32,7 @@ case "$tool" in
         usage
         exit 0
         ;;
-    cake|cake-repl|cake-compact|cake-suggest|cake-proxy|cake-bot)
+    cake|cake-repl|cake-suggest|cake-proxy|cake-bot)
         ;;
     *)
         echo "install.sh: unknown tool: $tool" >&2

@@ -10,13 +10,12 @@ Each project publishes `v*` releases at
 `https://github.com/travisennis/<tool>/releases`. The archive name is
 `<tool>_<version>_<os>_<arch>.tar.gz`:
 
-- `<tool>`: `cake`, `cake-repl`, `cake-compact`, `cake-suggest`, `cake-proxy`,
-  or `cake-bot`
+- `<tool>`: `cake`, `cake-repl`, `cake-suggest`, `cake-proxy`, or `cake-bot`
 - `<version>`: the tag without the leading `v`, for example `0.1.3`
 - `<os>`: `darwin` or `linux`
 - `<arch>`: `amd64` or `arm64`
 
-`cake` publishes macOS amd64/arm64 and Linux amd64. The other five publish all
+`cake` publishes macOS amd64/arm64 and Linux amd64. The other four publish all
 four combinations. Every release includes a `checksums.txt`; use the checksum
 from that file, never one computed from a local build.
 
@@ -59,7 +58,6 @@ Verify the installed binary from `$bin_dir` (or after adding it to `PATH`):
 | --- | --- |
 | `cake` | `cake --version` |
 | `cake-repl` | `cake-repl --version` |
-| `cake-compact` | `cake-compact --version` |
 | `cake-suggest` | `cake-suggest version` |
 | `cake-proxy` | `cake-proxy -version` |
 | `cake-bot` | `cake-bot -version` |

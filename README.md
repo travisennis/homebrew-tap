@@ -3,11 +3,14 @@
 Homebrew formulas and a direct install script for the
 [cake](https://github.com/travisennis/cake) CLI and its companion tools.
 
-The tap carries seven formulas: `cake`, `cake-repl`, `cake-compact`, `cake-suggest`,
-`cake-proxy`, `cake-bot`, and `cake-chrome-host`. `cake-bot` is published and
-installs from the tap. `cake-monitor` is parked (do not install) and is not in
-the tap. `cake-subagents` and `cake-safety-judge` install from their source
-checkouts with `just install` (or a toolbox link), not from release archives.
+The tap carries six formulas: `cake`, `cake-repl`, `cake-suggest`, `cake-proxy`,
+`cake-bot`, and `cake-chrome-host`. `cake-bot` is published and installs from
+the tap. `cake-compact` is retired now that Cake performs compaction natively;
+existing installs remain in place, and [Retiring `cake-compact`](#retiring-cake-compact)
+covers migration and removal. `cake-monitor` is parked (do not install) and is
+not in the tap. `cake-subagents` and `cake-safety-judge` install from their
+source checkouts with `just install` (or a toolbox link), not from release
+archives.
 
 ## Homebrew
 
@@ -22,7 +25,7 @@ so an unqualified `brew install cake` would install that one instead.
 Install the companion tools together or individually:
 
 ```sh
-brew install travisennis/tap/cake-repl travisennis/tap/cake-compact \
+brew install travisennis/tap/cake-repl \
   travisennis/tap/cake-suggest travisennis/tap/cake-proxy \
   travisennis/tap/cake-bot travisennis/tap/cake-chrome-host
 ```
@@ -54,7 +57,7 @@ cake-chrome-host approval install
 ```
 
 Use Homebrew for `cake-chrome-host`; the shared `install.sh` installs only the
-six command-line tools.
+five command-line tools.
 
 The repository is `travisennis/homebrew-tap`; Homebrew shortens the tap name to
 `travisennis/tap`. Update with `brew upgrade travisennis/tap/cake`.
@@ -63,7 +66,6 @@ The repository is `travisennis/homebrew-tap`; Homebrew shortens the tap name to
 | --- | --- | --- | --- |
 | `cake` | Sandboxed AI coding assistant CLI | amd64, arm64 | amd64 |
 | `cake-repl` | Terminal REPL for cake | amd64, arm64 | amd64, arm64 |
-| `cake-compact` | Between-turn compaction wrapper | amd64, arm64 | amd64, arm64 |
 | `cake-suggest` | Prompt suggester for cake-repl | amd64, arm64 | amd64, arm64 |
 | `cake-proxy` | Recording proxy and API inspector | amd64, arm64 | amd64, arm64 |
 | `cake-bot` | Telegram front end for cake | amd64, arm64 | amd64, arm64 |
@@ -93,6 +95,41 @@ curl -fsSL https://raw.githubusercontent.com/travisennis/homebrew-tap/master/ins
 `BIN_DIR`, the manual download/checksum/extract procedure, and how to verify
 `install.sh`, see [`docs/verify.md`](docs/verify.md).
 
+## Retiring `cake-compact`
+
+`cake-compact` is retired now that Cake compacts context itself. Its formula and
+`install.sh` entry were removed, no new wrapper releases are planned, and
+existing installs are not uninstalled automatically. Existing sessions,
+wrapper-created checkpoints, and client state remain readable by Cake.
+
+- **Cake versions:** native compaction is available since Cake `v0.1.0` and is
+  opt-in through `v0.2.0`, which requires `[compaction] enabled = true` and a
+  model `context_window`. Cake `v0.2.0` is the minimum for the migrated clients
+  (cake-repl `v0.4.0` and later, cake-bot `v0.3.0` and later). The next Cake
+  release after `v0.2.0` enables adaptive compaction by default for supported
+  persisted sessions and honors an explicit `[compaction] enabled = false`
+  opt-out.
+- **Settings:** Stop invoking `cake-compact`. Remove legacy wrapper settings:
+  cake-repl `v0.4.0` and later ignore the old `[compaction]` table and
+  `cake-compact-bin` with a warning, and cake-bot `v0.3.0` and later never run
+  the wrapper. If Cake's settings set `[compaction] enabled = false` only
+  because the wrapper owned compaction, remove it (or set `true`) to use native
+  compaction; keep `false` to opt out. Existing checkpoints still restore when
+  creation is disabled. Set `enabled` explicitly when one settings file is
+  shared across older and newer Cake builds, and never run two compactors in
+  one session.
+- **Remove the wrapper:** Run `brew uninstall cake-compact` for a Homebrew
+  install, or delete `cake-compact` from `${BIN_DIR:-$HOME/.local/bin}` for a
+  direct install. No command here removes an existing install for you.
+- **Rollback:** The wrapper's source, `v0.1.0` tag, archives, and evidence stay
+  at [travisennis/cake-compact](https://github.com/travisennis/cake-compact).
+  The wrapper needs `cake sessions checkpoint`, which Cake `v0.2.0` still
+  provides and newer builds removed. A rollback keeps Cake at `v0.2.0` with
+  `[compaction] enabled = false`, uses the existing `v0.1.0` wrapper, and runs
+  only that compactor. See the
+  [cake-compact retirement guide](https://github.com/travisennis/cake-compact#retirement-and-migration)
+  for settings and session details.
+
 ## Updating formulas
 
 The formulas pin a release and its published checksums. For a new release,
@@ -120,14 +157,13 @@ mkdir -p "$(brew --repository travisennis/tap)/Formula"
 cp Formula/*.rb "$(brew --repository travisennis/tap)/Formula/"
 brew trust travisennis/tap
 brew audit --strict --online travisennis/tap/cake travisennis/tap/cake-repl \
-  travisennis/tap/cake-compact travisennis/tap/cake-suggest \
-  travisennis/tap/cake-proxy travisennis/tap/cake-bot \
-  travisennis/tap/cake-chrome-host
+  travisennis/tap/cake-suggest travisennis/tap/cake-proxy \
+  travisennis/tap/cake-bot travisennis/tap/cake-chrome-host
 ```
 
 CI runs the formula audit and shell check on every push. The audit job installs
 each formula with Homebrew and runs its `test do` block; a separate Ubuntu job
-installs all seven formulas and runs the same tests on Linux. That job uses
+installs all six formulas and runs the same tests on Linux. That job uses
 `Homebrew/actions/setup-homebrew`, which checks out and trusts this tap itself;
 do not add `actions/checkout` or `brew tap-new` there.
 
