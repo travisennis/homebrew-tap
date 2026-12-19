@@ -105,8 +105,8 @@ wrapper-created checkpoints, and client state remain readable by Cake.
 - **Cake versions:** native compaction is available since Cake `v0.1.0` and is
   opt-in through `v0.2.0`, which requires `[compaction] enabled = true` and a
   model `context_window`. Cake `v0.2.0` is the minimum for the migrated clients
-  (cake-repl `v0.4.0` and later, cake-bot `v0.3.0` and later). The next Cake
-  release after `v0.2.0` enables adaptive compaction by default for supported
+  (cake-repl `v0.4.0` and later, cake-bot `v0.3.0` and later). Cake
+  `v0.3.0` enables adaptive compaction by default for supported
   persisted sessions and honors an explicit `[compaction] enabled = false`
   opt-out.
 - **Settings:** Stop invoking `cake-compact`. Remove legacy wrapper settings:

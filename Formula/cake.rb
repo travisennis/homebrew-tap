@@ -10,21 +10,21 @@ class Cake < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/travisennis/cake/releases/download/v0.2.0/cake_0.2.0_darwin_arm64.tar.gz"
-      sha256 "74ba2ed151f4658b0c88ee092cf81b31da4844d153fd6f534a7dd68e2f9e0c2a"
+      url "https://github.com/travisennis/cake/releases/download/v0.3.0/cake_0.3.0_darwin_arm64.tar.gz"
+      sha256 "7517689becec0124a511b617a4d824e04f38ff31109883da321d42c0ed804901"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake/releases/download/v0.2.0/cake_0.2.0_darwin_amd64.tar.gz"
-      sha256 "b73d872d6a5bdec1c74333aaf3f082d4aa559a20d38ec83eca8560bb5e1ecde6"
+      url "https://github.com/travisennis/cake/releases/download/v0.3.0/cake_0.3.0_darwin_amd64.tar.gz"
+      sha256 "cef5e5232321a22a3ff392bdc1308933f7650dd18b74d35f01339091a892346a"
     end
   end
 
   on_linux do
     depends_on arch: :x86_64
     on_intel do
-      url "https://github.com/travisennis/cake/releases/download/v0.2.0/cake_0.2.0_linux_amd64.tar.gz"
-      sha256 "94a43d68f2b365af8cc75763f21bada2b5869ec40e5a529f92509873504626ab"
+      url "https://github.com/travisennis/cake/releases/download/v0.3.0/cake_0.3.0_linux_amd64.tar.gz"
+      sha256 "e079c1eb5b3032a1d6e3a766a843a934143bfb270dfd83cb1d3955ca27c04790"
     end
   end
 
@@ -33,6 +33,6 @@ class Cake < Formula
   end
 
   test do
-    assert_match "cake 0.2.0", shell_output("#{bin}/cake --version")
+    assert_match "cake 0.3.0", shell_output("#{bin}/cake --version")
   end
 end
