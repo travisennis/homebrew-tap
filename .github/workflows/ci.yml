@@ -36,6 +36,22 @@ jobs:
             brew test "travisennis/tap/$formula"
           done
 
+  colophon-macos:
+    runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+    steps:
+      - uses: actions/checkout@v6
+      - name: Audit and test Colophon on Apple silicon
+        run: |
+          brew tap-new travisennis/tap
+          mkdir -p "$(brew --repository travisennis/tap)/Formula"
+          cp Formula/colophon.rb "$(brew --repository travisennis/tap)/Formula/"
+          brew trust travisennis/tap
+          brew audit --strict --online travisennis/tap/colophon
+          brew install travisennis/tap/colophon
+          brew test travisennis/tap/colophon
+
   linux-install:
     runs-on: ubuntu-latest
     env:
@@ -47,7 +63,7 @@ jobs:
         uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
       - name: Install and test formulas
         run: |
-          for formula in cake cake-repl cake-suggest cake-proxy cake-bot cake-chrome-host; do
+          for formula in cake cake-repl cake-suggest cake-proxy cake-bot cake-chrome-host colophon; do
             brew install "travisennis/tap/$formula"
             brew test "travisennis/tap/$formula"
           done

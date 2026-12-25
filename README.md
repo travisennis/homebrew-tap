@@ -1,18 +1,33 @@
-# cake homebrew tap
+# Travis Ennis’s Homebrew tap
 
-Homebrew formulas and a direct install script for the
-[cake](https://github.com/travisennis/cake) CLI and its companion tools.
+Install tools from this tap with their full names. Homebrew uses
+`travisennis/tap` for the `travisennis/homebrew-tap` repository.
 
-The tap carries six formulas: `cake`, `cake-repl`, `cake-suggest`, `cake-proxy`,
-`cake-bot`, and `cake-chrome-host`. `cake-bot` is published and installs from
-the tap. `cake-compact` is retired now that Cake performs compaction natively;
+## Colophon
+
+[Colophon](https://github.com/travisennis/colophon) serves an EPUB directory
+through a browser catalog and OPDS feeds. It supports Apple silicon and
+Linux on x86-64 or ARM64.
+
+```sh
+brew install travisennis/tap/colophon
+colophon "$HOME/Books"
+```
+
+Open [the library](http://127.0.0.1:8766/) or use
+`http://127.0.0.1:8766/opds` in an OPDS reader. Stop with Ctrl-C.
+
+## Cake
+
+The tap carries six formulas for [Cake](https://github.com/travisennis/cake)
+and its companion tools. `cake-compact` is retired now that Cake performs compaction natively;
 existing installs remain in place, and [Retiring `cake-compact`](#retiring-cake-compact)
 covers migration and removal. `cake-monitor` is parked (do not install) and is
 not in the tap. `cake-subagents` and `cake-safety-judge` install from their
 source checkouts with `just install` (or a toolbox link), not from release
 archives.
 
-## Homebrew
+### Homebrew
 
 ```sh
 brew tap travisennis/tap
@@ -59,8 +74,7 @@ cake-chrome-host approval install
 Use Homebrew for `cake-chrome-host`; the shared `install.sh` installs only the
 five command-line tools.
 
-The repository is `travisennis/homebrew-tap`; Homebrew shortens the tap name to
-`travisennis/tap`. Update with `brew upgrade travisennis/tap/cake`.
+Update with `brew upgrade travisennis/tap/cake`.
 
 | Formula | Description | macOS | Linux |
 | --- | --- | --- | --- |
@@ -74,7 +88,7 @@ The repository is `travisennis/homebrew-tap`; Homebrew shortens the tap name to
 `cake` does not publish a Linux arm64 binary yet. Build it from source with
 `cargo build --release` or use the amd64 archive under emulation.
 
-## Direct install
+### Direct install for Cake
 
 The shared [`install.sh`](install.sh) selects the OS and architecture, downloads
 the latest release, verifies it against the release's `checksums.txt`, and
@@ -137,8 +151,7 @@ update the asset URLs and `sha256` values in each `Formula/*.rb`, audit the
 formulas by full name, run `shellcheck install.sh`, then commit with
 `chore: bump formulas to vX.Y.Z`.
 
-Checksums come from each project's release `checksums.txt`; do not compute one
-from a locally built binary. A fix merged after a tag is not in the pinned
+Use the published `SHA256SUMS` for Colophon and `checksums.txt` for Cake. A fix merged after a tag is not in the pinned
 archives: cut a new tag, then bump the formula URLs and checksums.
 
 ## Checks
@@ -161,9 +174,9 @@ brew audit --strict --online travisennis/tap/cake travisennis/tap/cake-repl \
   travisennis/tap/cake-bot travisennis/tap/cake-chrome-host
 ```
 
-CI runs the formula audit and shell check on every push. The audit job installs
-each formula with Homebrew and runs its `test do` block; a separate Ubuntu job
-installs all six formulas and runs the same tests on Linux. That job uses
+CI checks the Cake installer and audits and tests the Cake formulas on
+Intel macOS. A separate Apple silicon job audits and tests Colophon.
+The Ubuntu job installs and tests every formula. That job uses
 `Homebrew/actions/setup-homebrew`, which checks out and trusts this tap itself;
 do not add `actions/checkout` or `brew tap-new` there.
 
