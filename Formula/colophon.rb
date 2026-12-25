@@ -9,10 +9,14 @@ class Colophon < Formula
   end
 
   on_macos do
-    depends_on arch: :arm64
     on_arm do
       url "https://github.com/travisennis/colophon/releases/download/v0.0.1/colophon-v0.0.1-darwin-arm64.tar.gz"
       sha256 "7867518931f6934c2931bbab27263af7100525101904647874d40ed6772757e4"
+    end
+
+    on_intel do
+      url "https://github.com/travisennis/colophon/releases/download/v0.0.1/colophon-v0.0.1-darwin-amd64.tar.gz"
+      sha256 "aa11f156ed3a671d24c9b8390c5230b2e82a56f377150eca60c7a0c262bde551"
     end
   end
 

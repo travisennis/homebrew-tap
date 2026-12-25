@@ -37,12 +37,15 @@ jobs:
           done
 
   colophon-macos:
-    runs-on: macos-15
+    strategy:
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
     steps:
       - uses: actions/checkout@v6
-      - name: Audit and test Colophon on Apple silicon
+      - name: Audit and test Colophon
         run: |
           brew tap-new travisennis/tap
           mkdir -p "$(brew --repository travisennis/tap)/Formula"

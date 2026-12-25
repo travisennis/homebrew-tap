@@ -6,8 +6,8 @@ Install tools from this tap with their full names. Homebrew uses
 ## Colophon
 
 [Colophon](https://github.com/travisennis/colophon) serves an EPUB directory
-through a browser catalog and OPDS feeds. It supports Apple silicon and
-Linux on x86-64 or ARM64.
+through a browser catalog and OPDS feeds. It supports Intel and Apple silicon
+Macs and Linux on x86-64 or ARM64.
 
 ```sh
 brew install travisennis/tap/colophon
@@ -151,7 +151,9 @@ update the asset URLs and `sha256` values in each `Formula/*.rb`, audit the
 formulas by full name, run `shellcheck install.sh`, then commit with
 `chore: bump formulas to vX.Y.Z`.
 
-Use the published `SHA256SUMS` for Colophon and `checksums.txt` for Cake. A fix merged after a tag is not in the pinned
+Use the published `SHA256SUMS` for Colophon and `checksums.txt` for Cake.
+The Intel Mac archive added to Colophon v0.0.1 has a separate `.sha256` file.
+A fix merged after a tag is not in the pinned
 archives: cut a new tag, then bump the formula URLs and checksums.
 
 ## Checks
@@ -175,7 +177,7 @@ brew audit --strict --online travisennis/tap/cake travisennis/tap/cake-repl \
 ```
 
 CI checks the Cake installer and audits and tests the Cake formulas on
-Intel macOS. A separate Apple silicon job audits and tests Colophon.
+Intel macOS. Colophon runs on both Intel and Apple silicon macOS runners.
 The Ubuntu job installs and tests every formula. That job uses
 `Homebrew/actions/setup-homebrew`, which checks out and trusts this tap itself;
 do not add `actions/checkout` or `brew tap-new` there.
