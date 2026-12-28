@@ -41,6 +41,12 @@ class CakeBot < Formula
       Run `cake-bot setup` to store the bot token, choose a project, and
       install the background service. Do not also enable a `brew services`
       entry for cake-bot.
+
+      After upgrading with `brew upgrade`, run `cake-bot service install` to
+      refresh the service and restart the bridge on the new binary. On Linux,
+      run `cake-bot service restart` afterwards if the bridge was already
+      running. Configuration, token, env, and state are kept; do not rerun
+      `cake-bot setup`.
     EOS
   end
 
