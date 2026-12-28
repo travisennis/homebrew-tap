@@ -10,25 +10,25 @@ class CakeBot < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/travisennis/cake-bot/releases/download/v0.4.0/cake-bot_0.4.0_darwin_arm64.tar.gz"
-      sha256 "d1513a65dade8aef608193582dd5d0ff00fce9054a65508e1689c0170f1d74f1"
+      url "https://github.com/travisennis/cake-bot/releases/download/v0.4.1/cake-bot_0.4.1_darwin_arm64.tar.gz"
+      sha256 "2878c887f262e58dd0d0565f9826d30db6aff5d562a5f0f790a3358fba6e1be8"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-bot/releases/download/v0.4.0/cake-bot_0.4.0_darwin_amd64.tar.gz"
-      sha256 "96065154b77b7decc9a6768aa8900516c38129163ac8b0f5fc817a64b0418302"
+      url "https://github.com/travisennis/cake-bot/releases/download/v0.4.1/cake-bot_0.4.1_darwin_amd64.tar.gz"
+      sha256 "c0a86712ac7bd3daa689d4fad5f355b12f2c2c94e8964b8b617b142983877502"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/travisennis/cake-bot/releases/download/v0.4.0/cake-bot_0.4.0_linux_arm64.tar.gz"
-      sha256 "2733405cfa326d990c9304234a63da49d9d8a36341f87e39bbb0d614c7c429db"
+      url "https://github.com/travisennis/cake-bot/releases/download/v0.4.1/cake-bot_0.4.1_linux_arm64.tar.gz"
+      sha256 "45928afcd60a55a16e4d5481a458334d0bfcfa0b8ac3f0c6e6af53fd609a3d07"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-bot/releases/download/v0.4.0/cake-bot_0.4.0_linux_amd64.tar.gz"
-      sha256 "8f90dc63d30062acbfab6d80cfb816d0d240a8d527092515a0f0360bcaa54e7f"
+      url "https://github.com/travisennis/cake-bot/releases/download/v0.4.1/cake-bot_0.4.1_linux_amd64.tar.gz"
+      sha256 "24c4e17082cdd9bdc6106a98f93127dd5743f66acfb158cc3340a46d718e720f"
     end
   end
 
@@ -43,14 +43,13 @@ class CakeBot < Formula
       entry for cake-bot.
 
       After upgrading with `brew upgrade`, run `cake-bot service install` to
-      refresh the service and restart the bridge on the new binary. On Linux,
-      run `cake-bot service restart` afterwards if the bridge was already
-      running. Configuration, token, env, and state are kept; do not rerun
+      refresh the service and restart the bridge on the new binary.
+      Configuration, token, env, and state are kept; do not rerun
       `cake-bot setup`.
     EOS
   end
 
   test do
-    assert_match "version: 0.4.0", shell_output("#{bin}/cake-bot -version")
+    assert_match "version: 0.4.1", shell_output("#{bin}/cake-bot -version")
   end
 end
