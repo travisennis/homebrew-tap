@@ -10,25 +10,25 @@ class CakeProxy < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/travisennis/cake-proxy/releases/download/v0.2.0/cake-proxy_0.2.0_darwin_arm64.tar.gz"
-      sha256 "be294753af736079941e28af63502beaf064934d3921d06120862ff4b7c2d46a"
+      url "https://github.com/travisennis/cake-proxy/releases/download/v0.3.0/cake-proxy_0.3.0_darwin_arm64.tar.gz"
+      sha256 "dadc42fbe88678da082847f162ec50dc779a58e0bf6b78cec25cc961b9a43ec7"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-proxy/releases/download/v0.2.0/cake-proxy_0.2.0_darwin_amd64.tar.gz"
-      sha256 "f6a89b3cce03191505860c918311cdae221968dd6b907575e80d7c4c856baacc"
+      url "https://github.com/travisennis/cake-proxy/releases/download/v0.3.0/cake-proxy_0.3.0_darwin_amd64.tar.gz"
+      sha256 "1fa3fd63bc2f1235cb0c042c111f54d1518d326a5bfa1d3120a95488720e1c15"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/travisennis/cake-proxy/releases/download/v0.2.0/cake-proxy_0.2.0_linux_arm64.tar.gz"
-      sha256 "9dbd3d4a9be6d5c41fe451b3e599881c2e82c5409342e6b853b0b11872260690"
+      url "https://github.com/travisennis/cake-proxy/releases/download/v0.3.0/cake-proxy_0.3.0_linux_arm64.tar.gz"
+      sha256 "9ff5f4746e21e5c67f41c8441b8304b43047410259469c2f17eb4c1edf3e6903"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-proxy/releases/download/v0.2.0/cake-proxy_0.2.0_linux_amd64.tar.gz"
-      sha256 "545b76472fba8d27bccb0393c78357964ba648c6db52accaee13d8fd0939c60c"
+      url "https://github.com/travisennis/cake-proxy/releases/download/v0.3.0/cake-proxy_0.3.0_linux_amd64.tar.gz"
+      sha256 "fad22ff1a559f47fe62e2e58240722e185897fcef9a393d54d85b6a7af10bc22"
     end
   end
 
@@ -37,6 +37,6 @@ class CakeProxy < Formula
   end
 
   test do
-    assert_match "cake-proxy 0.2.0", shell_output("#{bin}/cake-proxy -version")
+    assert_match "cake-proxy 0.3.0", shell_output("#{bin}/cake-proxy -version")
   end
 end
