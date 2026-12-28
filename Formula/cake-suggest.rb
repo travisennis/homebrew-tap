@@ -10,25 +10,25 @@ class CakeSuggest < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/travisennis/cake-suggest/releases/download/v0.1.2/cake-suggest_0.1.2_darwin_arm64.tar.gz"
-      sha256 "314f43e462a35f5c07666593c1e136fd4b4a433e634d1439641f9f1e026b1a66"
+      url "https://github.com/travisennis/cake-suggest/releases/download/v0.1.3/cake-suggest_0.1.3_darwin_arm64.tar.gz"
+      sha256 "006efd17135380359f85fe66d11c9463cd39368085de4aee79c0237aaf65e6ee"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-suggest/releases/download/v0.1.2/cake-suggest_0.1.2_darwin_amd64.tar.gz"
-      sha256 "f36fbf6079a8e38896721fd2a0decc2703a61895d38ad246a6fc2c5e300f2094"
+      url "https://github.com/travisennis/cake-suggest/releases/download/v0.1.3/cake-suggest_0.1.3_darwin_amd64.tar.gz"
+      sha256 "fd5ca972f37460e7c2590cb633fc261b2d5d83f90282b6401596618f3ee262ec"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/travisennis/cake-suggest/releases/download/v0.1.2/cake-suggest_0.1.2_linux_arm64.tar.gz"
-      sha256 "2dd939ee604aee99cdee18a3b888f5b71edfeefa751488beb20b477154620e7b"
+      url "https://github.com/travisennis/cake-suggest/releases/download/v0.1.3/cake-suggest_0.1.3_linux_arm64.tar.gz"
+      sha256 "58a9e8570631ee347b49facccdf074391c377bb3c72bff7a9c12382d57554ae1"
     end
 
     on_intel do
-      url "https://github.com/travisennis/cake-suggest/releases/download/v0.1.2/cake-suggest_0.1.2_linux_amd64.tar.gz"
-      sha256 "bd739877bcbd12cb40bb69c352d390d418584eba2f77262fac8e720a62dbbd95"
+      url "https://github.com/travisennis/cake-suggest/releases/download/v0.1.3/cake-suggest_0.1.3_linux_amd64.tar.gz"
+      sha256 "1a33b4dc02f373c58b4bbae582b5c7eee98a57b37accd9c62dac20ee7059e96a"
     end
   end
 
@@ -37,6 +37,6 @@ class CakeSuggest < Formula
   end
 
   test do
-    assert_match "cake-suggest 0.1.2", shell_output("#{bin}/cake-suggest version")
+    assert_match "cake-suggest 0.1.3", shell_output("#{bin}/cake-suggest version")
   end
 end
