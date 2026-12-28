@@ -47,14 +47,13 @@ class CakeChromeHost < Formula
 
       The command defaults to the key-pinned store extension ID. The 0.2.0
       host pinned the Cellar path; after upgrading from it, run
-      `cake-chrome-host install` once to record the stable Homebrew path and
-      repair the approval hook. Later upgrades keep that path, and the next
-      Chrome connection replaces a daemon from the old build.
+      `cake-chrome-host install --browser chrome` once to record the stable
+      Homebrew path and remove the retired approval hook. Later upgrades keep
+      that path, and the next Chrome connection replaces a daemon from the old
+      build.
 
       The installed extension source at #{opt_pkgshare}/extension is for
-      development only; do not load it unpacked for normal use. For project
-      mode, run:
-        cake-chrome-host approval install
+      development only; do not load it unpacked for normal use.
     EOS
   end
 

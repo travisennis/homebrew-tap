@@ -65,11 +65,9 @@ For a differently keyed build, override the ID:
 cake-chrome-host install --extension-id <id> --browser chrome
 ```
 
-For project mode, install the approval hook:
-
-```sh
-cake-chrome-host approval install
-```
+`cake-chrome-host install --browser chrome` also removes the retired project-mode
+approval hook left by older installs, so it is the one repair command after an
+upgrade.
 
 Use Homebrew for `cake-chrome-host`; the shared `install.sh` installs only the
 five command-line tools.
