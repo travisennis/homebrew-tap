@@ -10,25 +10,25 @@ class Colophon < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/travisennis/colophon/releases/download/v0.0.2/colophon-v0.0.2-darwin-arm64.tar.gz"
-      sha256 "b4a7e8a58eb1cb055221640116c2439610a2edbac3291853c714169221cde96e"
+      url "https://github.com/travisennis/colophon/releases/download/v0.0.3/colophon-v0.0.3-darwin-arm64.tar.gz"
+      sha256 "fd7476a06671e55ef35347a23c0b75d8db34457ea1fb4a6d58ce4ae3aca37834"
     end
 
     on_intel do
-      url "https://github.com/travisennis/colophon/releases/download/v0.0.2/colophon-v0.0.2-darwin-amd64.tar.gz"
-      sha256 "724997eafbbbc1c524bc8adea22659ae2fce5547f5bc054cf9b16b68afb33f64"
+      url "https://github.com/travisennis/colophon/releases/download/v0.0.3/colophon-v0.0.3-darwin-amd64.tar.gz"
+      sha256 "952485572888d343c2ccb1cb1a29c5408a2f2ce0145f67b46993dd3645981ab8"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/travisennis/colophon/releases/download/v0.0.2/colophon-v0.0.2-linux-arm64.tar.gz"
-      sha256 "7333a1cb09c5f88524e28b2e7b574154fe31b7e25daf14908c1a19260e9dabce"
+      url "https://github.com/travisennis/colophon/releases/download/v0.0.3/colophon-v0.0.3-linux-arm64.tar.gz"
+      sha256 "be268b8818666e121d8546fdfcbf37e40f15d2dd918fa7681b033148f376ea4f"
     end
 
     on_intel do
-      url "https://github.com/travisennis/colophon/releases/download/v0.0.2/colophon-v0.0.2-linux-amd64.tar.gz"
-      sha256 "6f0addd7d9ceca5fea0c1e8624c7f5592ca9f3c32fa68a18f77a23e6c073274f"
+      url "https://github.com/travisennis/colophon/releases/download/v0.0.3/colophon-v0.0.3-linux-amd64.tar.gz"
+      sha256 "a2df1cae45ad743b0638ae03c3052318c85cf257ee6a64c7a55c2eff12ac6ec0"
     end
   end
 
